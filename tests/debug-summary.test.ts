@@ -32,7 +32,9 @@ function createCapturedOutput() {
 }
 
 describe('local debug summary', () => {
-  it('computes bounded whole-millisecond durations from monotonic nanosecond timestamps', () => {
+  it(
+    'computes bounded whole-millisecond durations from monotonic nanosecond timestamps',
+    () => {
     expect(elapsedMonotonicMs(1_000_000n, 1_000_000n)).toBe(0);
     expect(elapsedMonotonicMs(5_000_000n, 1_000_000n)).toBe(0);
     expect(elapsedMonotonicMs(0n, 12_499_999n)).toBe(12);
@@ -61,7 +63,9 @@ describe('local debug summary', () => {
     expect(stderr).toEqual(['[debug] category=testing duration=18ms\n']);
   });
 
-  it('maps known commands to static execution categories and defaults to root', () => {
+  it(
+    'maps known commands to static execution categories and defaults to root',
+    () => {
     expect(resolveExecutionCategory('doctor')).toBe('diagnostics');
     expect(resolveExecutionCategory('new')).toBe('scaffolding');
     expect(resolveExecutionCategory('dev')).toBe('development');
@@ -87,7 +91,9 @@ describe('local debug summary', () => {
     expect(stderr).toEqual([]);
   });
 
-  it('emits a local-only debug summary when --debug-summary is enabled', async () => {
+  it(
+    'emits a local-only debug summary when --debug-summary is enabled',
+    async () => {
     const { output, stdout, stderr } = createCapturedOutput();
     const ticks = [1_000_000_000n, 1_027_400_000n];
     let index = 0;
@@ -103,7 +109,9 @@ describe('local debug summary', () => {
     expect(stderr).toEqual(['[debug] category=root duration=27ms\n']);
   });
 
-  it('never captures sensitive command arguments, paths, or environment values', async () => {
+  it(
+    'never captures sensitive command arguments, paths, or environment values',
+    async () => {
     const { output, stderr } = createCapturedOutput();
     const ticks = [0n, 5_000_000n];
     let index = 0;
@@ -133,7 +141,9 @@ describe('local debug summary', () => {
     }
   });
 
-  it('advertises --debug-summary in root help and documents local-only behavior', async () => {
+  it(
+    'advertises --debug-summary in root help and documents local-only behavior',
+    async () => {
     const help = createRootCommand('1.0.0').helpInformation();
     expect(help).toContain('--debug-summary');
     expect(help).toContain('local-only');
@@ -143,6 +153,8 @@ describe('local debug summary', () => {
     expect(docs).toContain('--debug-summary');
     expect(docs).toContain('opt-in and disabled by default');
     expect(docs).toContain('local-only');
-    expect(docs).toContain('No telemetry or diagnostic data is sent over the network or persisted to disk');
+    expect(docs).toContain(
+      'No telemetry or diagnostic data is sent over the network or persisted to disk',
+    );
   });
 });
