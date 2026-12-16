@@ -357,6 +357,8 @@ describe('configuration filesystem boundaries', () => {
       withTempDirectory((root) => {
         onPlatform(platform);
         writeValidConfig(root);
+        // Keep simulated POSIX descriptor identity stable on Windows runners.
+        fsProbe.mutateStats = permissiveStats;
         fsProbe.failReadWith = permissionDenied('EACCES');
 
         const thrown = captureError(() => loadProjectConfig(root));
