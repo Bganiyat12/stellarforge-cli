@@ -32,16 +32,13 @@ function createCapturedOutput() {
 }
 
 describe('local debug summary', () => {
-  it(
-    'computes bounded durations from monotonic timestamps',
-    () => {
-      expect(elapsedMonotonicMs(1_000_000n, 1_000_000n)).toBe(0);
-      expect(elapsedMonotonicMs(5_000_000n, 1_000_000n)).toBe(0);
-      expect(elapsedMonotonicMs(0n, 12_499_999n)).toBe(12);
-      expect(elapsedMonotonicMs(0n, 12_500_000n)).toBe(13);
-      expect(elapsedMonotonicMs(10_000_000n, 255_000_000n)).toBe(245);
-    },
-  );
+  it('computes bounded durations from monotonic timestamps', () => {
+    expect(elapsedMonotonicMs(1_000_000n, 1_000_000n)).toBe(0);
+    expect(elapsedMonotonicMs(5_000_000n, 1_000_000n)).toBe(0);
+    expect(elapsedMonotonicMs(0n, 12_499_999n)).toBe(12);
+    expect(elapsedMonotonicMs(0n, 12_500_000n)).toBe(13);
+    expect(elapsedMonotonicMs(10_000_000n, 255_000_000n)).toBe(245);
+  });
 
   it('formats only execution category and bounded duration', () => {
     expect(
