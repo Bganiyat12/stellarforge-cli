@@ -61,19 +61,16 @@ describe('local debug summary', () => {
     expect(stderr).toEqual(['[debug] category=testing duration=18ms\n']);
   });
 
-  it(
-    'maps known commands to static execution categories and defaults to root',
-    () => {
-      expect(resolveExecutionCategory('doctor')).toBe('diagnostics');
-      expect(resolveExecutionCategory('new')).toBe('scaffolding');
-      expect(resolveExecutionCategory('dev')).toBe('development');
-      expect(resolveExecutionCategory('test')).toBe('testing');
-      expect(resolveExecutionCategory('deploy')).toBe('deployment');
-      expect(resolveExecutionCategory('validate')).toBe('validation');
-      expect(resolveExecutionCategory('stellarforge')).toBe('root');
-      expect(resolveExecutionCategory('secret-token-arg')).toBe('root');
-    },
-  );
+  it('maps known commands to static execution categories and defaults to root', () => {
+    expect(resolveExecutionCategory('doctor')).toBe('diagnostics');
+    expect(resolveExecutionCategory('new')).toBe('scaffolding');
+    expect(resolveExecutionCategory('dev')).toBe('development');
+    expect(resolveExecutionCategory('test')).toBe('testing');
+    expect(resolveExecutionCategory('deploy')).toBe('deployment');
+    expect(resolveExecutionCategory('validate')).toBe('validation');
+    expect(resolveExecutionCategory('stellarforge')).toBe('root');
+    expect(resolveExecutionCategory('secret-token-arg')).toBe('root');
+  });
 
   it('is disabled by default when --debug-summary is not passed', async () => {
     const { output, stderr } = createCapturedOutput();
